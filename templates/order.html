@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block document_header %}
+<header class="document-header">
+  <div>
+    <p class="eyebrow">Документ на оказание услуг</p>
+    <h1>Заказ клиента</h1>
+  </div>
+  <div class="document-id">
+    <strong>№ {{ document.document_number }}</strong>
+    <span>от {{ document.document_date|format_date }}</span>
+  </div>
+</header>
+
+<section class="details">
+  <div class="detail-card">
+    <span class="label">Поставщик</span>
+    <strong>{{ document.seller }}</strong>
+  </div>
+  <div class="detail-card">
+    <span class="label">Заказчик</span>
+    <strong>{{ document.customer }}</strong>
+  </div>
+</section>
+{% endblock %}
+
+{% block document_footer %}
+{% if document.notes %}
+<section class="notes"><span class="label">Примечание</span>{{ document.notes }}</section>
+{% endif %}
+<section class="notice">Учебный документ. Не предназначен для юридически значимого оформления.</section>
+{% endblock %}

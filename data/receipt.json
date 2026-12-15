@@ -1,0 +1,35 @@
+{
+  "document_type": "receipt",
+  "document_number": "Ч-001",
+  "document_date": "2026-12-14",
+  "seller": "ООО «Учебная торговля»",
+  "customer": "",
+  "notes": "Оплата учебных канцелярских товаров",
+  "valid_until": "",
+  "items": [
+    {
+      "name": "Блокнот",
+      "unit": "шт.",
+      "quantity": "2",
+      "unit_price": "350.00"
+    },
+    {
+      "name": "Ручка",
+      "unit": "шт.",
+      "quantity": "3",
+      "unit_price": "120.00"
+    },
+    {
+      "name": "Папка",
+      "unit": "шт.",
+      "quantity": "1",
+      "unit_price": "250.00"
+    },
+    {
+      "name": "Бумага А4",
+      "unit": "упак.",
+      "quantity": "2",
+      "unit_price": "450.00"
+    }
+  ]
+}

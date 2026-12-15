@@ -1,0 +1,35 @@
+{
+  "document_type": "order",
+  "document_number": "З-001",
+  "document_date": "2026-12-14",
+  "seller": "ООО «Учебный сервис»",
+  "customer": "ООО «Пример-Клиент»",
+  "notes": "Учебный заказ на услуги",
+  "valid_until": "",
+  "items": [
+    {
+      "name": "Диагностика",
+      "unit": "усл.",
+      "quantity": "1",
+      "unit_price": "1500.00"
+    },
+    {
+      "name": "Настройка компьютера",
+      "unit": "усл.",
+      "quantity": "2",
+      "unit_price": "2500.00"
+    },
+    {
+      "name": "Установка ПО",
+      "unit": "усл.",
+      "quantity": "3",
+      "unit_price": "1200.00"
+    },
+    {
+      "name": "Консультация",
+      "unit": "час",
+      "quantity": "1.5",
+      "unit_price": "2000.00"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "document_type": "quotation",
+  "document_number": "КП-001",
+  "document_date": "2026-12-14",
+  "seller": "ООО «Технология»",
+  "customer": "ООО «Альфа»",
+  "notes": "Учебный пример. Стоимость включает только перечисленные позиции.",
+  "valid_until": "2027-01-14",
+  "items": [
+    {
+      "name": "Ноутбук",
+      "unit": "шт.",
+      "quantity": "2",
+      "unit_price": "65000.00"
+    },
+    {
+      "name": "Монитор",
+      "unit": "шт.",
+      "quantity": "2",
+      "unit_price": "18000.00"
+    },
+    {
+      "name": "Клавиатура",
+      "unit": "шт.",
+      "quantity": "3",
+      "unit_price": "2500.00"
+    },
+    {
+      "name": "Настройка оборудования",
+      "unit": "усл.",
+      "quantity": "1",
+      "unit_price": "5000.00"
+    }
+  ]
+}

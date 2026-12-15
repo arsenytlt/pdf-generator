@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ document_name }} {{ document.document_number }}</title>
+  <link rel="stylesheet" href="{{ styles_uri }}">
+</head>
+<body>
+  <main class="document document--{{ document.document_type }}">
+    {% block document_header required %}{% endblock %}
+
+    <section class="table-section" aria-label="Позиции документа">
+      <table class="items">
+        <colgroup>
+          <col class="col-number">
+          <col class="col-name">
+          <col class="col-unit">
+          <col class="col-quantity">
+          <col class="col-price">
+          <col class="col-total">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">№</th>
+            <th scope="col" class="text-left">Наименование</th>
+            <th scope="col">Ед. изм.</th>
+            <th scope="col" class="numeric">Количество</th>
+            <th scope="col" class="numeric">Цена</th>
+            <th scope="col" class="numeric">Сумма</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in document.items %}
+          <tr>
+            <td class="center">{{ item.line_number }}</td>
+            <td class="item-name">{{ item.name }}</td>
+            <td class="center">{{ item.unit }}</td>
+            <td class="numeric">{{ item.quantity|format_quantity }}</td>
+            <td class="numeric nowrap">{{ item.unit_price|format_money }}</td>
+            <td class="numeric nowrap strong">{{ item.line_total|format_money }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="summary" aria-label="Итог документа">
+      <span>Итого:</span>
+      <strong>{{ document.grand_total|format_money }}</strong>
+    </section>
+
+    {% block document_footer %}{% endblock %}
+  </main>
+</body>
+</html>
