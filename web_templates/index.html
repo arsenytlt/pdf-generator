@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный генератор русскоязычных PDF из CSV и JSON">
+  <title>PDF Мастер — генератор документов</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="PDF Мастер — главная">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PDF Мастер</span>
+      </a>
+      <div class="local-badge"><span aria-hidden="true"></span> Локальная обработка</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Документы без ручной вёрстки</p>
+          <h1>Из данных — в аккуратный PDF.</h1>
+          <p class="hero-lead">Загрузите CSV или JSON. Приложение проверит данные, рассчитает суммы и подготовит документ формата A4.</p>
+          <div class="feature-row" aria-label="Особенности">
+            <span>CSV + JSON</span>
+            <span>Точные суммы Decimal</span>
+            <span>Русский PDF</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="paper paper-back"></div>
+          <div class="paper paper-front">
+            <div class="paper-top"><span></span><i></i></div>
+            <div class="paper-line wide"></div>
+            <div class="paper-line"></div>
+            <div class="paper-table">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <div class="paper-total"></div>
+          </div>
+        </div>
+      </section>
+
+      {% if error %}
+      <section class="alert alert-error" role="alert">
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <div><strong>Документ не создан</strong><p>{{ error }}</p></div>
+      </section>
+      {% endif %}
+
+      <section class="generator-grid" id="generator">
+        <div class="generator-card">
+          <div class="section-heading">
+            <span class="step">01</span>
+            <div><h2>Выберите источник</h2><p>Учебный пример или собственный файл</p></div>
+          </div>
+
+          <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data" data-generator-form>
+            <div class="source-tabs" role="radiogroup" aria-label="Способ выбора файла">
+              <label class="source-tab">
+                <input type="radio" name="source_mode" value="sample" checked>
+                <span>Учебный файл</span>
+              </label>
+              <label class="source-tab">
+                <input type="radio" name="source_mode" value="upload">
+                <span>Мой файл</span>
+              </label>
+            </div>
+
+            <div class="source-panel" data-panel="sample">
+              <label class="field-label" for="sample_name">Доступные примеры</label>
+              <div class="select-wrap">
+                <select id="sample_name" name="sample_name">
+                  {% for sample in samples %}
+                  <option value="{{ sample.name }}">{{ document_names.get(sample.stem, sample.stem) }} · {{ sample.suffix[1:]|upper }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% if not samples %}<p class="field-hint">Учебные файлы пока не созданы.</p>{% endif %}
+            </div>
+
+            <div class="source-panel is-hidden" data-panel="upload">
+              <label class="drop-zone" for="source_file" data-drop-zone>
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <strong>Перетащите файл сюда</strong>
+                <span>или нажмите, чтобы выбрать</span>
+                <small>CSV или JSON · до {{ max_upload_mb }} МБ</small>
+                <input id="source_file" name="source_file" type="file" accept=".csv,.json,application/json,text/csv" data-file-input>
+              </label>
+              <p class="selected-file" data-file-name aria-live="polite">Файл не выбран</p>
+            </div>
+
+            <button class="primary-button" type="submit" data-submit-button {% if not samples %}disabled{% endif %}>
+              <span>Создать документ</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <aside class="process-card">
+          <p class="eyebrow">Что произойдёт</p>
+          <ol class="process-list">
+            <li><span>1</span><div><strong>Проверка</strong><p>Поля, даты, числа и структура файла</p></div></li>
+            <li><span>2</span><div><strong>Расчёт</strong><p>Строки и итог с точностью до копейки</p></div></li>
+            <li><span>3</span><div><strong>Вёрстка</strong><p>HTML-шаблон и PDF формата A4</p></div></li>
+          </ol>
+          <div class="privacy-note"><strong>Ваши данные не отправляются наружу.</strong><p>Обработка выполняется на сервере приложения.</p></div>
+        </aside>
+      </section>
+
+      {% if result %}
+      <section class="result-card" id="result" aria-live="polite">
+        <div class="result-header">
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <div>
+            <p class="eyebrow">Документ готов</p>
+            <h2>{{ document_names[result.document.document_type] }}</h2>
+            <p>Источник: {{ source_label }}</p>
+          </div>
+          <div class="result-total"><span>Итого</span><strong>{{ result.document.grand_total|format_money }}</strong></div>
+        </div>
+
+        <div class="document-meta">
+          <div><span>Номер</span><strong>{{ result.document.document_number }}</strong></div>
+          <div><span>Дата</span><strong>{{ result.document.document_date|format_date }}</strong></div>
+          <div><span>Поставщик</span><strong>{{ result.document.seller }}</strong></div>
+          <div><span>Позиций</span><strong>{{ result.document.items|length }}</strong></div>
+        </div>
+
+        <div class="result-table-wrap">
+          <table class="result-table">
+            <thead><tr><th>Наименование</th><th>Количество</th><th>Сумма</th></tr></thead>
+            <tbody>
+              {% for item in result.document.items[:6] %}
+              <tr><td>{{ item.name }}</td><td>{{ item.quantity|format_quantity }} {{ item.unit }}</td><td>{{ item.line_total|format_money }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% if result.document.items|length > 6 %}<p class="table-note">Ещё позиций: {{ result.document.items|length - 6 }}</p>{% endif %}
+        </div>
+
+        <div class="result-actions">
+          <a class="primary-button" href="{{ url_for('download', kind='pdf', filename=result.pdf.name) }}">Скачать PDF <span aria-hidden="true">↓</span></a>
+          <a class="secondary-button" href="{{ url_for('download', kind='html', filename=result.html.name) }}">Скачать HTML</a>
+        </div>
+      </section>
+      {% endif %}
+
+      {% if recent_pdfs %}
+      <section class="recent-section">
+        <div class="section-heading compact"><span class="step">02</span><div><h2>Последние документы</h2><p>Результаты остаются доступны после генерации</p></div></div>
+        <div class="recent-grid">
+          {% for pdf in recent_pdfs %}
+          <a class="recent-item" href="{{ url_for('download', kind='pdf', filename=pdf.name) }}">
+            <span class="pdf-icon">PDF</span>
+            <span class="recent-name"><strong>{{ pdf.name }}</strong><small>{{ pdf.size_kb }} КБ</small></span>
+            <span class="download-arrow" aria-hidden="true">↓</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </main>
+
+    <footer><span>PDF Мастер</span><p>Учебные документы · без фискализации и юридически значимого оформления</p></footer>
+  </div>
+</body>
+</html>
