@@ -9,91 +9,59 @@
 <body>
   <main class="document document--order">
 <header class="document-header">
-  <div>
-    <p class="eyebrow">Документ на оказание услуг</p>
-    <h1>Заказ клиента</h1>
-  </div>
-  <div class="document-id">
-    <strong>№ З-001</strong>
-    <span>от 14.12.2026</span>
-  </div>
+  <p class="eyebrow">Документ на оказание услуг</p>
+  <h1>Заказ клиента</h1>
 </header>
+<table class="document-table metadata-table">
+  <caption>Реквизиты документа</caption>
+  <colgroup><col class="col-label"><col></colgroup>
+  <tbody>
+    <tr><th scope="row">Тип документа</th><td>Заказ клиента</td></tr>
+    <tr><th scope="row">Номер</th><td>З-001</td></tr>
+    <tr><th scope="row">Дата</th><td>14.12.2026</td></tr>
+    <tr><th scope="row">Поставщик</th><td>ООО «Учебный сервис»</td></tr>
+    <tr><th scope="row">Заказчик</th><td>ООО «Пример-Клиент»</td></tr>
+    <tr><th scope="row">Количество позиций</th><td>4</td></tr>
+    <tr><th scope="row">Примечание</th><td>Учебный заказ на услуги</td></tr>
+  </tbody>
+</table>
 
-<section class="details">
-  <div class="detail-card">
-    <span class="label">Поставщик</span>
-    <strong>ООО «Учебный сервис»</strong>
-  </div>
-  <div class="detail-card">
-    <span class="label">Заказчик</span>
-    <strong>ООО «Пример-Клиент»</strong>
-  </div>
-</section>
-
-    <section class="table-section" aria-label="Позиции документа">
-      <table class="items">
-        <colgroup>
-          <col class="col-number">
-          <col class="col-name">
-          <col class="col-unit">
-          <col class="col-quantity">
-          <col class="col-price">
-          <col class="col-total">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">№</th>
-            <th scope="col" class="text-left">Наименование</th>
-            <th scope="col">Ед. изм.</th>
-            <th scope="col" class="numeric">Количество</th>
-            <th scope="col" class="numeric">Цена</th>
-            <th scope="col" class="numeric">Сумма</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="center">1</td>
-            <td class="item-name">Диагностика</td>
-            <td class="center">усл.</td>
-            <td class="numeric">1</td>
-            <td class="numeric nowrap">1 500,00 ₽</td>
-            <td class="numeric nowrap strong">1 500,00 ₽</td>
-          </tr>
-          <tr>
-            <td class="center">2</td>
-            <td class="item-name">Настройка компьютера</td>
-            <td class="center">усл.</td>
-            <td class="numeric">2</td>
-            <td class="numeric nowrap">2 500,00 ₽</td>
-            <td class="numeric nowrap strong">5 000,00 ₽</td>
-          </tr>
-          <tr>
-            <td class="center">3</td>
-            <td class="item-name">Установка ПО</td>
-            <td class="center">усл.</td>
-            <td class="numeric">3</td>
-            <td class="numeric nowrap">1 200,00 ₽</td>
-            <td class="numeric nowrap strong">3 600,00 ₽</td>
-          </tr>
-          <tr>
-            <td class="center">4</td>
-            <td class="item-name">Консультация</td>
-            <td class="center">час</td>
-            <td class="numeric">1,5</td>
-            <td class="numeric nowrap">2 000,00 ₽</td>
-            <td class="numeric nowrap strong">3 000,00 ₽</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="summary" aria-label="Итог документа">
-      <span>Итого:</span>
-      <strong>13 100,00 ₽</strong>
-    </section>
-
-<section class="notes"><span class="label">Примечание</span>Учебный заказ на услуги</section>
-<section class="notice">Учебный документ. Не предназначен для юридически значимого оформления.</section>
+<table class="document-table items">
+  <caption>Позиции документа</caption>
+  <colgroup>
+    <col class="col-number"><col class="col-name"><col class="col-unit">
+    <col class="col-quantity"><col class="col-price"><col class="col-total">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">№</th><th scope="col">Наименование</th><th scope="col">Ед. изм.</th>
+      <th scope="col">Количество</th><th scope="col">Цена</th><th scope="col">Сумма</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td><td>Диагностика</td><td>усл.</td>
+      <td>1</td><td>1 500,00 ₽</td>
+      <td class="line-total">1 500,00 ₽</td>
+    </tr>
+    <tr>
+      <td>2</td><td>Настройка компьютера</td><td>усл.</td>
+      <td>2</td><td>2 500,00 ₽</td>
+      <td class="line-total">5 000,00 ₽</td>
+    </tr>
+    <tr>
+      <td>3</td><td>Установка ПО</td><td>усл.</td>
+      <td>3</td><td>1 200,00 ₽</td>
+      <td class="line-total">3 600,00 ₽</td>
+    </tr>
+    <tr>
+      <td>4</td><td>Консультация</td><td>час</td>
+      <td>1,5</td><td>2 000,00 ₽</td>
+      <td class="line-total">3 000,00 ₽</td>
+    </tr>
+    <tr class="grand-total"><th scope="row" colspan="5">Итого:</th><td>13 100,00 ₽</td></tr>
+  </tbody>
+</table><section class="notice">Учебный документ. Не предназначен для юридически значимого оформления.</section>
   </main>
 </body>
 </html>

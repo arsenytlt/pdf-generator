@@ -2,20 +2,15 @@
   font-family: "Noto Sans Local";
   src: url("../fonts/NotoSans-Regular.ttf") format("truetype");
   font-weight: 400;
-  font-style: normal;
 }
-
 @font-face {
   font-family: "Noto Sans Local";
   src: url("../fonts/NotoSans-Bold.ttf") format("truetype");
   font-weight: 700;
-  font-style: normal;
 }
-
 @page {
   size: A4;
   margin: 17mm 14mm 20mm;
-
   @bottom-center {
     content: "Страница " counter(page) " из " counter(pages);
     color: #64748b;
@@ -23,51 +18,24 @@
     font-size: 8pt;
   }
 }
-
-:root {
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
   color: #172033;
+  background: #fff;
   font-family: "Noto Sans Local", sans-serif;
   font-size: 10pt;
   line-height: 1.45;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  color: #172033;
-  background: #ffffff;
-  font-family: "Noto Sans Local", sans-serif;
-}
-
-.document {
-  width: 100%;
-}
-
+.document { width: 100%; }
 .document-header {
-  align-items: flex-start;
   border-bottom: 2.5pt solid #2563eb;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 7mm;
+  margin-bottom: 6mm;
   padding-bottom: 5mm;
+  text-align: center;
 }
-
-.document--receipt .document-header {
-  border-color: #0f766e;
-}
-
-.document--quotation .document-header {
-  border-color: #7c3aed;
-}
-
+.document--receipt .document-header { border-color: #0f766e; }
+.document--quotation .document-header { border-color: #7c3aed; }
 .eyebrow {
   color: #64748b;
   font-size: 8pt;
@@ -76,199 +44,57 @@ body {
   margin: 0 0 1.5mm;
   text-transform: uppercase;
 }
-
-h1 {
-  color: #0f172a;
-  font-size: 22pt;
-  line-height: 1.15;
-  margin: 0;
-}
-
-.document-id {
-  align-items: flex-end;
-  display: flex;
-  flex-direction: column;
-  padding-top: 1mm;
-}
-
-.document-id strong {
-  font-size: 13pt;
-}
-
-.document-id span {
-  color: #475569;
-  margin-top: 1mm;
-}
-
-.details {
-  display: grid;
-  gap: 5mm;
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 7mm;
-}
-
-.details--single {
-  grid-template-columns: 1fr;
-}
-
-.detail-card {
-  background: #f8fafc;
-  border: 0.5pt solid #cbd5e1;
-  border-radius: 2mm;
-  min-height: 19mm;
-  padding: 3.5mm 4mm;
-}
-
-.label {
-  color: #64748b;
-  display: block;
-  font-size: 8pt;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 1.2mm;
-  text-transform: uppercase;
-}
-
-.table-section {
-  margin-top: 2mm;
-}
-
-table.items {
+h1 { color: #0f172a; font-size: 22pt; line-height: 1.15; margin: 0; }
+.document-table {
+  width: 100%;
+  margin: 0 auto 6mm;
+  border: 0.75pt solid #94a3b8;
   border-collapse: collapse;
   table-layout: fixed;
-  width: 100%;
 }
-
-.items thead {
-  display: table-header-group;
+.document-table caption {
+  padding-bottom: 2mm;
+  color: #475569;
+  font-weight: 700;
+  text-align: center;
 }
-
-.items tr {
-  break-inside: avoid;
-}
-
-.items th {
-  background: #1e293b;
-  border: 0.5pt solid #1e293b;
-  color: #ffffff;
-  font-size: 8pt;
-  line-height: 1.25;
-  padding: 2.4mm 1.5mm;
+.document-table th, .document-table td {
+  border: 0.75pt solid #94a3b8;
+  padding: 2.5mm 1.7mm;
   text-align: center;
   vertical-align: middle;
-}
-
-.items td {
-  border: 0.5pt solid #cbd5e1;
-  padding: 2.5mm 1.7mm;
-  vertical-align: top;
-}
-
-.items tbody tr:nth-child(even) td {
-  background: #f8fafc;
-}
-
-.col-number {
-  width: 7%;
-}
-
-.col-name {
-  width: 34%;
-}
-
-.col-unit {
-  width: 11%;
-}
-
-.col-quantity {
-  width: 13%;
-}
-
-.col-price {
-  width: 17%;
-}
-
-.col-total {
-  width: 18%;
-}
-
-.text-left,
-.items th.text-left {
-  text-align: left;
-}
-
-.center {
-  text-align: center;
-}
-
-.numeric {
-  text-align: right;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.strong {
-  font-weight: 700;
-}
-
-.item-name {
-  hyphens: auto;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: normal;
 }
-
-.summary {
-  align-items: baseline;
+.document-table thead { display: table-header-group; }
+.document-table tr { break-inside: avoid; }
+.metadata-table th { background: #f1f5f9; font-size: 9pt; }
+.col-label { width: 30%; }
+.items thead th { background: #1e293b; color: #fff; font-size: 8pt; line-height: 1.3; }
+.items tbody tr:nth-child(even) td { background: #f8fafc; }
+.col-number { width: 6%; }
+.col-name { width: 30%; }
+.col-unit { width: 10%; }
+.col-quantity { width: 14%; }
+.col-price { width: 19%; }
+.col-total { width: 21%; }
+.line-total { font-weight: 700; }
+.items .grand-total th, .items .grand-total td {
   background: #eef2ff;
-  border-radius: 2mm;
-  display: flex;
-  gap: 7mm;
-  justify-content: flex-end;
-  margin: 5mm 0 7mm auto;
-  padding: 4mm 5mm;
-  width: 78mm;
-  break-inside: avoid;
-}
-
-.summary span {
-  color: #475569;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.summary strong {
   color: #0f172a;
-  font-size: 15pt;
-  white-space: nowrap;
+  font-weight: 700;
+  border-top: 1.5pt solid #94a3b8;
 }
-
-.notes,
-.proposal-meta {
-  background: #f8fafc;
-  border-left: 2.5pt solid #94a3b8;
-  margin: 5mm 0;
-  padding: 3.5mm 4mm;
-  break-inside: avoid;
-}
-
-.proposal-meta {
-  display: grid;
-  gap: 4mm;
-  grid-template-columns: 1.5fr 1fr;
-}
-
 .notice {
   border-top: 0.5pt solid #cbd5e1;
   color: #64748b;
   font-size: 8.5pt;
-  margin-top: 8mm;
+  margin-top: 6mm;
   padding-top: 4mm;
   text-align: center;
   break-inside: avoid;
 }
-
 .notice--warning {
   background: #fff7ed;
   border: 0.7pt solid #fdba74;
@@ -277,15 +103,10 @@ table.items {
   font-weight: 700;
   padding: 3mm 4mm;
 }
-
 @media screen {
-  body {
-    background: #e2e8f0;
-    padding: 24px;
-  }
-
+  body { background: #e2e8f0; padding: 24px; }
   .document {
-    background: #ffffff;
+    background: #fff;
     box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
     margin: 0 auto;
     max-width: 210mm;

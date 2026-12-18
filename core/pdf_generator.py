@@ -31,7 +31,7 @@ class PdfGenerator:
         try:
             HTML(
                 filename=str(html_path.resolve()),
-                base_url=PROJECT_ROOT.resolve().as_uri(),
+                base_url=html_path.resolve().as_uri(),
             ).write_pdf(str(temporary))
             if not temporary.is_file() or temporary.stat().st_size < 5:
                 raise GenerationError("WeasyPrint не создал непустой PDF")

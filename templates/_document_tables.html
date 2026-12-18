@@ -1,0 +1,47 @@
+<table class="document-table metadata-table">
+  <caption>Реквизиты документа</caption>
+  <colgroup><col class="col-label"><col></colgroup>
+  <tbody>
+    <tr><th scope="row">Тип документа</th><td>{{ document_name }}</td></tr>
+    {% if source_label is defined and source_label %}
+    <tr><th scope="row">Источник</th><td>{{ source_label }}</td></tr>
+    {% endif %}
+    <tr><th scope="row">Номер</th><td>{{ document.document_number }}</td></tr>
+    <tr><th scope="row">Дата</th><td>{{ document.document_date|format_date }}</td></tr>
+    <tr><th scope="row">{{ 'Продавец' if document.document_type == 'receipt' else 'Поставщик' }}</th><td>{{ document.seller }}</td></tr>
+    {% if document.customer %}
+    <tr><th scope="row">Заказчик</th><td>{{ document.customer }}</td></tr>
+    {% endif %}
+    <tr><th scope="row">Количество позиций</th><td>{{ document.items|length }}</td></tr>
+    {% if document.notes %}
+    <tr><th scope="row">Примечание</th><td>{{ document.notes }}</td></tr>
+    {% endif %}
+    {% if document.valid_until %}
+    <tr><th scope="row">Предложение действительно до</th><td>{{ document.valid_until|format_date }}</td></tr>
+    {% endif %}
+  </tbody>
+</table>
+
+<table class="document-table items">
+  <caption>Позиции документа</caption>
+  <colgroup>
+    <col class="col-number"><col class="col-name"><col class="col-unit">
+    <col class="col-quantity"><col class="col-price"><col class="col-total">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">№</th><th scope="col">Наименование</th><th scope="col">Ед. изм.</th>
+      <th scope="col">Количество</th><th scope="col">Цена</th><th scope="col">Сумма</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in document.items %}
+    <tr>
+      <td>{{ item.line_number }}</td><td>{{ item.name }}</td><td>{{ item.unit }}</td>
+      <td>{{ item.quantity|format_quantity }}</td><td>{{ item.unit_price|format_money }}</td>
+      <td class="line-total">{{ item.line_total|format_money }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="grand-total"><th scope="row" colspan="5">Итого:</th><td>{{ document.grand_total|format_money }}</td></tr>
+  </tbody>
+</table>

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from typing import Any
 
 from flask import Flask, Response, abort, jsonify, render_template, request, send_from_directory
+from jinja2 import FileSystemLoader
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from config import DATA_DIR, DOCUMENT_NAMES, PROJECT_ROOT
@@ -64,6 +65,10 @@ def create_app(
     )
     if config:
         app.config.update(config)
+    app.jinja_loader = FileSystemLoader([
+        str(PROJECT_ROOT / "web_templates"),
+        str(PROJECT_ROOT / "templates"),
+    ])
 
     generation_service = service or GenerationService()
     sample_dir = Path(app.config.get("DATA_DIR", data_dir)).expanduser().resolve()

@@ -9,94 +9,60 @@
 <body>
   <main class="document document--quotation">
 <header class="document-header">
-  <div>
-    <p class="eyebrow">Предложение о поставке</p>
-    <h1>Коммерческое предложение</h1>
-  </div>
-  <div class="document-id">
-    <strong>№ КП-001</strong>
-    <span>от 14.12.2026</span>
-  </div>
+  <p class="eyebrow">Предложение о поставке</p>
+  <h1>Коммерческое предложение</h1>
 </header>
+<table class="document-table metadata-table">
+  <caption>Реквизиты документа</caption>
+  <colgroup><col class="col-label"><col></colgroup>
+  <tbody>
+    <tr><th scope="row">Тип документа</th><td>Коммерческое предложение</td></tr>
+    <tr><th scope="row">Номер</th><td>КП-001</td></tr>
+    <tr><th scope="row">Дата</th><td>14.12.2026</td></tr>
+    <tr><th scope="row">Поставщик</th><td>ООО «Технология»</td></tr>
+    <tr><th scope="row">Заказчик</th><td>ООО «Альфа»</td></tr>
+    <tr><th scope="row">Количество позиций</th><td>4</td></tr>
+    <tr><th scope="row">Примечание</th><td>Учебный пример. Стоимость включает только перечисленные позиции.</td></tr>
+    <tr><th scope="row">Предложение действительно до</th><td>14.01.2027</td></tr>
+  </tbody>
+</table>
 
-<section class="details">
-  <div class="detail-card">
-    <span class="label">Поставщик</span>
-    <strong>ООО «Технология»</strong>
-  </div>
-  <div class="detail-card">
-    <span class="label">Заказчик</span>
-    <strong>ООО «Альфа»</strong>
-  </div>
-</section>
-
-    <section class="table-section" aria-label="Позиции документа">
-      <table class="items">
-        <colgroup>
-          <col class="col-number">
-          <col class="col-name">
-          <col class="col-unit">
-          <col class="col-quantity">
-          <col class="col-price">
-          <col class="col-total">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">№</th>
-            <th scope="col" class="text-left">Наименование</th>
-            <th scope="col">Ед. изм.</th>
-            <th scope="col" class="numeric">Количество</th>
-            <th scope="col" class="numeric">Цена</th>
-            <th scope="col" class="numeric">Сумма</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="center">1</td>
-            <td class="item-name">Ноутбук</td>
-            <td class="center">шт.</td>
-            <td class="numeric">2</td>
-            <td class="numeric nowrap">65 000,00 ₽</td>
-            <td class="numeric nowrap strong">130 000,00 ₽</td>
-          </tr>
-          <tr>
-            <td class="center">2</td>
-            <td class="item-name">Монитор</td>
-            <td class="center">шт.</td>
-            <td class="numeric">2</td>
-            <td class="numeric nowrap">18 000,00 ₽</td>
-            <td class="numeric nowrap strong">36 000,00 ₽</td>
-          </tr>
-          <tr>
-            <td class="center">3</td>
-            <td class="item-name">Клавиатура</td>
-            <td class="center">шт.</td>
-            <td class="numeric">3</td>
-            <td class="numeric nowrap">2 500,00 ₽</td>
-            <td class="numeric nowrap strong">7 500,00 ₽</td>
-          </tr>
-          <tr>
-            <td class="center">4</td>
-            <td class="item-name">Настройка оборудования</td>
-            <td class="center">усл.</td>
-            <td class="numeric">1</td>
-            <td class="numeric nowrap">5 000,00 ₽</td>
-            <td class="numeric nowrap strong">5 000,00 ₽</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="summary" aria-label="Итог документа">
-      <span>Итого:</span>
-      <strong>178 500,00 ₽</strong>
-    </section>
-
-<section class="proposal-meta">
-  <div><span class="label">Примечание</span>Учебный пример. Стоимость включает только перечисленные позиции.</div>
-  <div><span class="label">Предложение действительно до</span><strong>14.01.2027</strong></div>
-</section>
-<section class="notice">Учебный документ. Не является офертой или юридически значимым документом.</section>
+<table class="document-table items">
+  <caption>Позиции документа</caption>
+  <colgroup>
+    <col class="col-number"><col class="col-name"><col class="col-unit">
+    <col class="col-quantity"><col class="col-price"><col class="col-total">
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">№</th><th scope="col">Наименование</th><th scope="col">Ед. изм.</th>
+      <th scope="col">Количество</th><th scope="col">Цена</th><th scope="col">Сумма</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td><td>Ноутбук</td><td>шт.</td>
+      <td>2</td><td>65 000,00 ₽</td>
+      <td class="line-total">130 000,00 ₽</td>
+    </tr>
+    <tr>
+      <td>2</td><td>Монитор</td><td>шт.</td>
+      <td>2</td><td>18 000,00 ₽</td>
+      <td class="line-total">36 000,00 ₽</td>
+    </tr>
+    <tr>
+      <td>3</td><td>Клавиатура</td><td>шт.</td>
+      <td>3</td><td>2 500,00 ₽</td>
+      <td class="line-total">7 500,00 ₽</td>
+    </tr>
+    <tr>
+      <td>4</td><td>Настройка оборудования</td><td>усл.</td>
+      <td>1</td><td>5 000,00 ₽</td>
+      <td class="line-total">5 000,00 ₽</td>
+    </tr>
+    <tr class="grand-total"><th scope="row" colspan="5">Итого:</th><td>178 500,00 ₽</td></tr>
+  </tbody>
+</table><section class="notice">Учебный документ. Не является офертой или юридически значимым документом.</section>
   </main>
 </body>
 </html>

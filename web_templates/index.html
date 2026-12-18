@@ -118,29 +118,14 @@
           <div class="success-mark" aria-hidden="true">✓</div>
           <div>
             <p class="eyebrow">Документ готов</p>
-            <h2>{{ document_names[result.document.document_type] }}</h2>
-            <p>Источник: {{ source_label }}</p>
+            <h2>Результат генерации</h2>
           </div>
-          <div class="result-total"><span>Итого</span><strong>{{ result.document.grand_total|format_money }}</strong></div>
-        </div>
-
-        <div class="document-meta">
-          <div><span>Номер</span><strong>{{ result.document.document_number }}</strong></div>
-          <div><span>Дата</span><strong>{{ result.document.document_date|format_date }}</strong></div>
-          <div><span>Поставщик</span><strong>{{ result.document.seller }}</strong></div>
-          <div><span>Позиций</span><strong>{{ result.document.items|length }}</strong></div>
         </div>
 
         <div class="result-table-wrap">
-          <table class="result-table">
-            <thead><tr><th>Наименование</th><th>Количество</th><th>Сумма</th></tr></thead>
-            <tbody>
-              {% for item in result.document.items[:6] %}
-              <tr><td>{{ item.name }}</td><td>{{ item.quantity|format_quantity }} {{ item.unit }}</td><td>{{ item.line_total|format_money }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
-          {% if result.document.items|length > 6 %}<p class="table-note">Ещё позиций: {{ result.document.items|length - 6 }}</p>{% endif %}
+          {% with document=result.document, document_name=document_names[result.document.document_type] %}
+            {% include "_document_tables.html" %}
+          {% endwith %}
         </div>
 
         <div class="result-actions">
@@ -153,15 +138,19 @@
       {% if recent_pdfs %}
       <section class="recent-section">
         <div class="section-heading compact"><span class="step">02</span><div><h2>Последние документы</h2><p>Результаты остаются доступны после генерации</p></div></div>
-        <div class="recent-grid">
+        <table class="document-table recent-table">
+          <caption>Сохранённые PDF</caption>
+          <colgroup><col class="col-file"><col><col></colgroup>
+          <thead><tr><th scope="col">Файл</th><th scope="col">Размер</th><th scope="col">Скачать</th></tr></thead>
+          <tbody>
           {% for pdf in recent_pdfs %}
-          <a class="recent-item" href="{{ url_for('download', kind='pdf', filename=pdf.name) }}">
-            <span class="pdf-icon">PDF</span>
-            <span class="recent-name"><strong>{{ pdf.name }}</strong><small>{{ pdf.size_kb }} КБ</small></span>
-            <span class="download-arrow" aria-hidden="true">↓</span>
-          </a>
+          <tr>
+            <td>{{ pdf.name }}</td><td>{{ pdf.size_kb }} КБ</td>
+            <td><a href="{{ url_for('download', kind='pdf', filename=pdf.name) }}" aria-label="Скачать {{ pdf.name }}">PDF ↓</a></td>
+          </tr>
           {% endfor %}
-        </div>
+          </tbody>
+        </table>
       </section>
       {% endif %}
     </main>
